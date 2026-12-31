@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Privacy browser extension that detects attempted browser fingerprinting, explains what each signal reveals, and recommends mitigations. Detection and education only: no blocking, no spoofing, no network requests.",
+  "description": "Privacy browser extension that detects attempted browser fingerprinting and explains what a page tried to read. Detection only: no blocking, no spoofing, no network requests.",
   "scripts": {
     "build": "node build.mjs",
     "package": "node scripts/package.mjs",

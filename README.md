@@ -6,7 +6,7 @@ It is **detection only**. It does not block, spoof, or modify page APIs, and it 
 
 - Version: 0.1.0
 - Chrome / Edge: 111+
-- Firefox: 140+
+- Firefox: 140+ (desktop), 142+ (Android)
 - Permissions: `storage`, host access to `http://*/*` and `https://*/*` (needed for the detector to run on web pages)
 
 ## What it detects
@@ -58,7 +58,7 @@ This writes `dist/chrome` and `dist/firefox` with the shared source, the right m
 2. Click **Load Temporary Add-on…**.
 3. Select `dist/firefox/manifest.json`.
 
-The Firefox build uses an event page (`background.scripts` with `"type": "module"`), because Firefox does not run MV3 service workers. Both builds declare the detector in the MAIN world at `document_start`, which needs Chrome/Edge 111+ and Firefox 128+. Firefox 140+ is required for the manifest `data_collection_permissions` field used at store submission.
+The Firefox build uses an event page (`background.scripts` with `"type": "module"`), because Firefox does not run MV3 service workers. Both builds declare the detector in the MAIN world at `document_start`, which needs Chrome/Edge 111+ and Firefox 128+. Firefox 140+ (desktop) and 142+ (Android) are required for the manifest `data_collection_permissions` field used at store submission.
 
 ## Publishing
 
@@ -69,24 +69,38 @@ npm run build
 npm run package   # writes dist/fingerprint-manager-chrome.zip and dist/fingerprint-manager-firefox.zip
 ```
 
-### Chrome Web Store / Edge Add-ons
+Required assets outside the zip: a 128x128 store icon (the built `icons/icon-128.png` works, ideally on a transparent 96x96 artwork area) and at least one screenshot at 1280x800 or 640x400.
 
-1. Upload `dist/fingerprint-manager-chrome.zip` as a new item.
-2. Fill in the listing: single purpose ("detects and reports browser fingerprinting attempts to the user"), category **Privacy & Security**.
-3. Permission justification:
-   - `storage` — stores per-tab signal counts and the local per-site history.
-   - Host permissions `http://*/*`, `https://*/*` — the detector must run on web pages to observe fingerprinting API calls.
-4. Privacy practices: tick "does not collect or use user data"; no remote code, no third-party services.
-5. Provide a privacy policy URL or the text from the **Privacy statement** section above.
-6. Submit for review. Chrome review typically takes a few days.
+### Chrome Web Store (and Edge Add-ons)
+
+1. Register a Chrome Web Store developer account at https://chrome.google.com/webstore/devconsole (one-time US$5 fee, 2-Step Verification on the Google account). Edge uses the same package at https://partner.microsoft.com/dashboard/microsoftedge/overview with a free Partner Center account.
+2. In the dashboard click **Add new item** and upload `dist/fingerprint-manager-chrome.zip`.
+3. **Store listing**: title, short summary, detailed description, category **Privacy & Security**, language, the 128x128 icon and at least one screenshot.
+4. **Privacy** tab:
+   - Single purpose: "Detects attempted browser fingerprinting on web pages and tells the user which device information a page tried to read."
+   - Permission justification: `storage` - stores per-tab signal counts and the local per-site history; host permissions `http://*/*` and `https://*/*` - the detector must run on every web page to observe fingerprinting API calls.
+   - Data use: state that the extension does not collect or transmit user data; no remote code, no third-party services.
+   - Privacy policy: the extension handles no user data, so a policy URL is optional, but publishing one (the **Privacy statement** section, on a GitHub Pages/raw URL) avoids review delays.
+5. **Distribution**: Public (or Unlisted for a soft launch), regions.
+6. **Submit for review**. Chrome review typically takes a few days; you can choose automatic publish or hold for manual publish within 30 days.
 
 ### Firefox Add-ons (AMO)
 
-1. Upload `dist/fingerprint-manager-firefox.zip` to https://addons.mozilla.org/developers/.
-2. The manifest already sets `browser_specific_settings.gecko.id` (`fingerprint-manager@example.local`), `strict_min_version: 128.0`, and `data_collection_permissions.required: ["none"]`.
-3. In the listing, request the **storage** and **host** permissions with the same justifications as above.
-4. AMO requires source code for bundled/minified builds. This project is plain readable JavaScript with no build step in the shipped files, so upload the `src/` tree or link the repository when asked.
-5. Submit for review.
+1. Sign in at https://addons.mozilla.org/developers/ and choose **Submit a New Add-on** -> **On this site** (listed).
+2. Upload `dist/fingerprint-manager-firefox.zip`. The manifest already sets:
+   - `browser_specific_settings.gecko.id` = `fingerprint-manager@example.local` (replace with your own ID before submitting, e.g. `fingerprint-manager@yourdomain.com`),
+   - `strict_min_version: 140.0` (desktop) and `gecko_android.strict_min_version: 142.0`,
+   - `data_collection_permissions.required: ["none"]`.
+3. When asked whether you need to submit source code, choose **No** - the zip contains readable, unminified JavaScript that runs as-is (no build step in the shipped files). If AMO asks for a reproducible build, zip the repository (excluding `dist/` and `.git/`) and reference `build.mjs`.
+4. Listing: name, summary, description, category **Privacy & Security**, the 128x128 icon, at least one screenshot at 1280x800 (or 720x480 / 960x640 for Firefox), and the license (pick one in the repo, e.g. MIT).
+5. Submit for review. Human review for a first submission usually takes 1-3 days.
+
+Before uploading either store, verify the package:
+
+```sh
+unzip -l dist/fingerprint-manager-chrome.zip     # manifest.json must be at the zip root
+npx web-ext lint --source-dir dist/firefox       # should report 0 errors / 0 warnings
+```
 
 ### Before each release
 

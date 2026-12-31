@@ -53,5 +53,7 @@ test('Firefox manifest pins gecko id, version floor and no data collection', () 
       strict_min_version: '140.0',
       data_collection_permissions: { required: ['none'] },
     },
+    // Android requires 142+ for data_collection_permissions, hence the split.
+    gecko_android: { strict_min_version: '142.0' },
   });
 });
