@@ -109,6 +109,10 @@ npx web-ext lint --source-dir dist/firefox       # should report 0 errors / 0 wa
 - Run `npm test`, `npm run lint`, `npm run build`, `npm run package`.
 - Reload the unpacked build in both browsers and check the popup on a test page such as `https://browserleaks.com/canvas`.
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Development
 
 ```sh

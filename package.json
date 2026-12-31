@@ -2,6 +2,7 @@
   "name": "fingerprint-manager",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Privacy browser extension that detects attempted browser fingerprinting and explains what a page tried to read. Detection only: no blocking, no spoofing, no network requests.",
   "scripts": {
