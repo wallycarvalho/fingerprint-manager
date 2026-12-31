@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fingerprint Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <img class="header__icon" src="../icons/icon-48.png" alt="" width="28" height="28">
+      <div>
+        <h1 class="header__title">Fingerprint Manager</h1>
+        <p class="header__subtitle" id="site-label">Current site</p>
+      </div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div class="score">
+        <span class="score__value" id="score-value">0</span>
+        <span class="score__max" id="score-max">/ 60</span>
+      </div>
+      <p class="score__verdict" id="verdict">Checking this page…</p>
+    </section>
+
+    <section class="section" id="signals-section" hidden>
+      <h2 class="section__title">Issues on this page</h2>
+      <ul class="signal-list" id="signal-list"></ul>
+    </section>
+
+    <section class="section" id="signals-empty" hidden>
+      <p class="note">Nothing suspicious detected on this page.</p>
+    </section>
+
+    <section class="section" id="below-threshold" hidden>
+      <p class="note">Below the alert threshold. Weak signals alone are not enough to identify you.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Recent alerts</h2>
+      <ul class="history" id="history-list"></ul>
+    </section>
+
+    <footer class="footer">No data leaves your device</footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Build output and store packages
+dist/
+
+# npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Test / tool coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Store signing and submission artifacts (never commit keys or zips)
+*.crx
+*.xpi
+*.zip
+*.publish-key
+web-ext-artifacts/
+updates.json
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.history/
+*.iml
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs and temp
+*.log
+*.tmp
+*.bak
+.cache/
+tmp/
